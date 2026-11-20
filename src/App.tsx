@@ -498,7 +498,6 @@ export function App() {
                 <Section
                   key={section.config.id}
                   section={section}
-                  loading={refreshing}
                   staleError={staleSections[section.config.id] ?? null}
                   collapsed={collapsed}
                   onToggle={() =>

@@ -9,6 +9,10 @@ CI unless they change what a user sees.
 
 ## 0.13.2
 
+- An empty section keeps showing **Nothing in this section** while the
+  dashboard refreshes, where it used to swap in placeholder rows and jump in
+  size.
+
 ## 0.13.1
 
 - The update banner appears while Crow's Foot is running: it checks for a new

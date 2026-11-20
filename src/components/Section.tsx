@@ -24,8 +24,6 @@ interface SectionProps {
   stackColor: (pullRequest: PullRequest) => string;
   /** Pull requests on the dashboard that this section is not showing. */
   otherPullRequests: PullRequest[];
-  /** Draws skeleton rows while a fetch is in flight and no results are cached yet. */
-  loading: boolean;
   /** Why the rows shown are from an earlier fetch, or null when they are current. */
   staleError: string | null;
   /** The ids of the pull requests whose checkboxes are ticked, in any section. */
@@ -45,7 +43,6 @@ export function Section({
   overgrowthShown,
   stackColor,
   otherPullRequests,
-  loading,
   staleError,
   selectedIds,
   onToggleSelected,
@@ -112,8 +109,6 @@ export function Section({
                   <p className="mt-0.5 text-xs opacity-80">{error}</p>
                 </div>
               </div>
-            ) : loading && pullRequests.length === 0 ? (
-              <SkeletonRows />
             ) : pullRequests.length === 0 ? (
               <div className="flex flex-col items-center gap-1.5 px-4 py-7 text-ink-400 dark:text-ink-500">
                 <FeatherIcon className="h-5 w-5 opacity-50" />
@@ -256,21 +251,5 @@ function ZigZag({ className, color, label }: { className: string; color: string;
     >
       <path d="M5 0 L9 3 L1 8 L9 13 L5 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
     </svg>
-  );
-}
-
-function SkeletonRows() {
-  return (
-    <div className="animate-pulse divide-y divide-ink-100 dark:divide-ink-800">
-      {[0, 1, 2].map((row) => (
-        <div key={row} className="flex items-center gap-3 px-4 py-3">
-          <div className="h-6 w-6 rounded-full bg-ink-200 dark:bg-ink-800" />
-          <div className="flex-1 space-y-1.5">
-            <div className="h-3 w-1/3 rounded bg-ink-200 dark:bg-ink-800" />
-            <div className="h-2.5 w-1/5 rounded bg-ink-100 dark:bg-ink-800/60" />
-          </div>
-        </div>
-      ))}
-    </div>
   );
 }
