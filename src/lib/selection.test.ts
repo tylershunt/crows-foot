@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { PullRequest, SectionResult } from "../../shared/types.js";
-import { allAuthoredBy, requestedOnAll, selectedPullRequests } from "./selection.js";
+import { allAuthoredBy, requestedOnAll, selectedPullRequests, toggledSelection } from "./selection.js";
 
 function pullRequest(id: string, author: string | null = "crow", requestedReviewers: string[] = []): PullRequest {
   return { id, author: author ? { login: author } : null, requestedReviewers } as unknown as PullRequest;
@@ -38,4 +38,26 @@ test("a reviewer counts as requested only when requested on every pull request",
   ]);
 
   assert.deepEqual([...requested], ["jay"]);
+});
+
+const order = ["a", "b", "c", "d", "e"];
+const sorted = (ids: Set<string>) => [...ids].sort();
+
+test("a plain click toggles only the clicked row", () => {
+  assert.deepEqual(sorted(toggledSelection(new Set(["a"]), "c", "a", null)), ["a", "c"]);
+  assert.deepEqual(sorted(toggledSelection(new Set(["a", "c"]), "c", "a", null)), ["a"]);
+});
+
+test("a shift-click ticks every row from the last clicked row to the clicked one, either direction", () => {
+  assert.deepEqual(sorted(toggledSelection(new Set(["b"]), "d", "b", order)), ["b", "c", "d"]);
+  assert.deepEqual(sorted(toggledSelection(new Set(["d"]), "b", "d", order)), ["b", "c", "d"]);
+});
+
+test("a shift-click on a ticked row unticks the whole range", () => {
+  assert.deepEqual(sorted(toggledSelection(new Set(["a", "b", "c", "d"]), "d", "b", order)), ["a"]);
+});
+
+test("a shift-click with no last clicked row in the section toggles only the clicked row", () => {
+  assert.deepEqual(sorted(toggledSelection(new Set(), "c", null, order)), ["c"]);
+  assert.deepEqual(sorted(toggledSelection(new Set(["x"]), "c", "x", order)), ["c", "x"]);
 });

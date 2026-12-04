@@ -28,7 +28,8 @@ interface SectionProps {
   staleError: string | null;
   /** The ids of the pull requests whose checkboxes are ticked, in any section. */
   selectedIds: ReadonlySet<string>;
-  onToggleSelected: (pullRequest: PullRequest) => void;
+  /** Toggles a row's checkbox; `range` is the section's row ids, top to bottom, on a shift-click. */
+  onToggleSelected: (pullRequest: PullRequest, range: readonly string[] | null) => void;
 }
 
 export function Section({
@@ -137,7 +138,9 @@ export function Section({
                         stackMembers={stackMembers}
                         onBurnDown={onBurnDown}
                         selected={selectedIds.has(entry.pullRequest.id)}
-                        onToggleSelected={onToggleSelected}
+                        onToggleSelected={(pullRequest, shift) =>
+                          onToggleSelected(pullRequest, shift ? ordered.map((one) => one.id) : null)
+                        }
                       />
                     );
                   };

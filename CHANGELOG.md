@@ -12,6 +12,8 @@ CI unless they change what a user sees.
 - An empty section keeps showing **Nothing in this section** while the
   dashboard refreshes, where it used to swap in placeholder rows and jump in
   size.
+- Shift-click a row's checkbox to tick, or untick, every row between it and
+  the checkbox you clicked last in that section.
 
 ## 0.13.1
 

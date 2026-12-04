@@ -293,7 +293,9 @@ parent is found by branch, so it need not be on the dashboard.
 ## Acting on several pull requests
 
 Tick the checkboxes of the pull requests you want to act on together. A pull
-request listed in two sections is ticked in both. While any are ticked, the top
+request listed in two sections is ticked in both. Shift-click a checkbox to
+give every row between it and the checkbox you clicked last in that section the
+same state. While any are ticked, the top
 bar trades the filter box, global filter count and **Refresh** for the count
 selected and these actions:
 

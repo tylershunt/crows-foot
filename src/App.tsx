@@ -19,7 +19,7 @@ import { badgeCount, showOnTheDock } from "./lib/badge.js";
 import { relativeAge } from "./lib/format.js";
 import { keepLastGood } from "./lib/lastGood.js";
 import { allReleased, refreshHold, selectionHold } from "./lib/refreshHold.js";
-import { selectedPullRequests } from "./lib/selection.js";
+import { selectedPullRequests, toggledSelection } from "./lib/selection.js";
 import { stackColors } from "./lib/stackColor.js";
 import { BESIDE_WINDOW_CONTROLS, titleBar } from "./lib/titlebar.js";
 import { checkForUpdate, type Update } from "./lib/update.js";
@@ -303,12 +303,12 @@ export function App() {
     [dashboard, selectedIds],
   );
 
-  const toggleSelected = useCallback((pullRequest: PullRequest) => {
-    setSelectedIds((current) => {
-      const next = new Set(current);
-      if (!next.delete(pullRequest.id)) next.add(pullRequest.id);
-      return next;
-    });
+  // The row whose checkbox was clicked last: a shift-click selects from it.
+  const selectionAnchor = useRef<string | null>(null);
+  const toggleSelected = useCallback((pullRequest: PullRequest, range: readonly string[] | null) => {
+    const anchor = selectionAnchor.current;
+    selectionAnchor.current = pullRequest.id;
+    setSelectedIds((current) => toggledSelection(current, pullRequest.id, anchor, range));
   }, []);
 
   const setDrafts = useCallback(

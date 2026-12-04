@@ -69,7 +69,8 @@ interface PullRequestRowProps {
   onBurnDown: (pullRequests: PullRequest[]) => void;
   /** Whether the row's checkbox is ticked. */
   selected: boolean;
-  onToggleSelected: (pullRequest: PullRequest) => void;
+  /** Toggles the row's checkbox; `shift` says the shift key was held, to select a range. */
+  onToggleSelected: (pullRequest: PullRequest, shift: boolean) => void;
 }
 
 export function PullRequestRow({
@@ -98,11 +99,20 @@ export function PullRequestRow({
         selected ? "bg-sheen-500/10 dark:bg-sheen-500/15" : "hover:bg-sheen-500/5 dark:hover:bg-sheen-500/10"
       }`}
     >
-      <label className="flex shrink-0 cursor-pointer items-center self-stretch pl-5 pr-3" title={`Select #${pr.number}`}>
+      <label
+        className="flex shrink-0 cursor-pointer items-center self-stretch pl-5 pr-3"
+        title={`Select #${pr.number}; shift-click to select a range`}
+        onClick={(event) => {
+          // Every toggle, by mouse or by Space on the checkbox, reaches here as a click; the input's own change
+          // event carries no shift key.
+          event.preventDefault();
+          onToggleSelected(pr, event.shiftKey);
+        }}
+      >
         <input
           type="checkbox"
           checked={selected}
-          onChange={() => onToggleSelected(pr)}
+          readOnly
           aria-label={`Select #${pr.number} ${pr.title}`}
           className="peer sr-only"
         />

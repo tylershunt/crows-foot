@@ -28,3 +28,26 @@ export function requestedOnAll(pullRequests: PullRequest[]): Set<string> {
     first.requestedReviewers.filter((reviewer) => rest.every((other) => other.requestedReviewers.includes(reviewer))),
   );
 }
+
+/**
+ * The selection after a click on `target`'s checkbox. A plain click toggles `target`. A shift-click whose
+ * `anchor` is in `order` (the ids of the rows in the clicked section, top to bottom) gives every row from the
+ * anchor to `target` the state the click gives `target`.
+ */
+export function toggledSelection(
+  selectedIds: ReadonlySet<string>,
+  target: string,
+  anchor: string | null,
+  order: readonly string[] | null,
+): Set<string> {
+  const next = new Set(selectedIds);
+  const ticking = !selectedIds.has(target);
+  const from = anchor === null || order === null ? -1 : order.indexOf(anchor);
+  const to = order?.indexOf(target) ?? -1;
+  const range = from < 0 || to < 0 ? [target] : order!.slice(Math.min(from, to), Math.max(from, to) + 1);
+  for (const id of range) {
+    if (ticking) next.add(id);
+    else next.delete(id);
+  }
+  return next;
+}
